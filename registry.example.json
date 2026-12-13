@@ -1,0 +1,6 @@
+{
+  "forwards": [
+    {"name":"api","local_port":8080,"remote_host":"127.0.0.1","remote_port":3000},
+    {"name":"db","local_port":5433,"remote_host":"127.0.0.1","remote_port":5432}
+  ]
+}
