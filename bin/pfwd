@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+# shellcheck source=../lib/registry.sh
+source "$SCRIPT_DIR/../lib/registry.sh"
+
+usage() {
+  cat <<'EOF'
+usage: pfwd <command> [args]
+
+commands:
+  add <name> <local-port> <remote-host> <remote-port>
+  remove <name>
+  list
+  check
+  path
+EOF
+}
+
+main() {
+  local cmd=${1:-}
+  case "$cmd" in
+    add)
+      [[ $# -eq 5 ]] || { usage; return 2; }
+      pfwd_add "$(pfwd_registry_path)" "$2" "$3" "$4" "$5"
+      ;;
+    remove)
+      [[ $# -eq 2 ]] || { usage; return 2; }
+      pfwd_remove "$(pfwd_registry_path)" "$2"
+      ;;
+    list)
+      [[ $# -eq 1 ]] || { usage; return 2; }
+      pfwd_list "$(pfwd_registry_path)"
+      ;;
+    check)
+      [[ $# -eq 1 ]] || { usage; return 2; }
+      pfwd_check "$(pfwd_registry_path)"
+      ;;
+    path)
+      [[ $# -eq 1 ]] || { usage; return 2; }
+      pfwd_registry_path
+      ;;
+    *)
+      usage
+      return 2
+      ;;
+  esac
+}
+
+main "$@"
